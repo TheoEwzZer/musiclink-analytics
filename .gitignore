@@ -1,0 +1,31 @@
+node_modules/
+dist/
+build/
+.turbo/
+.cache/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Database
+apps/backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Coverage
+coverage/
