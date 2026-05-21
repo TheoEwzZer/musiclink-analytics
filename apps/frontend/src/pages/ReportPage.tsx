@@ -10,6 +10,7 @@ import {
   Title,
 } from "@mantine/core";
 import { IconAlertCircle, IconArrowLeft } from "@tabler/icons-react";
+import type * as React from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMusicLink, useMusicLinkReport } from "../api/musicLinks";
 import { AppShell } from "../components/AppShell";
@@ -22,7 +23,7 @@ export function ReportPage() {
   const link = useMusicLink(id);
   const report = useMusicLinkReport(id);
 
-  let header: JSX.Element | null;
+  let header: React.ReactNode = null;
   if (link.data) {
     header = (
       <Group justify="space-between" mb="lg" wrap="wrap">

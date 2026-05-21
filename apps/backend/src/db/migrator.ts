@@ -1,9 +1,9 @@
+import type { Kysely } from "kysely";
 import {
   Migrator,
   type Migration,
   type MigrationProvider,
-  type Kysely,
-} from "kysely";
+} from "kysely/migration";
 import { up as up001, down as down001 } from "./migrations/001_init";
 import type { Database } from "./schema";
 

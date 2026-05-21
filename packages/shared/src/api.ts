@@ -13,12 +13,12 @@ export const recordEventBodySchema = z
   .object({
     eventType: eventTypeSchema,
     platform: platformSchema.nullish(),
-    metadata: z.record(z.unknown()).nullish(),
+    metadata: z.record(z.string(), z.unknown()).nullish(),
   })
   .superRefine((data, ctx) => {
     if (data.eventType === "platform_click" && !data.platform) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["platform"],
         message: "platform requis pour un platform_click",
       });

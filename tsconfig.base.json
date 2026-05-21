@@ -13,7 +13,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": false,
-    "baseUrl": ".",
     "paths": {
       "@musiclink/shared": ["./packages/shared/src/index.ts"],
       "@musiclink/shared/*": ["./packages/shared/src/*"]
