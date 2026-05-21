@@ -45,8 +45,8 @@ Sans aucune clé d'API, l'application est immédiatement testable grâce au syst
 
 ### Scripts utiles
 
-| Commande         | Effet                                                    |
-| ---------------- | -------------------------------------------------------- |
+| Commande            | Effet                                                    |
+| ------------------- | -------------------------------------------------------- |
 | `npm run dev`       | Lance backend + frontend en parallèle via `concurrently` |
 | `npm run test`      | Exécute les tests Vitest backend (12 tests)              |
 | `npm run typecheck` | Vérifie le typage TypeScript sur tous les workspaces     |
@@ -153,15 +153,15 @@ Index sur `(musicLinkId)`, `(musicLinkId, eventType)` et `(createdAt)` pour acc�
 
 ### Endpoints
 
-| Méthode | URL                           | Description                                                         |
-| ------- | ----------------------------- | ------------------------------------------------------------------- |
-| `GET`   | `/api/health`                 | Sanity check + modes externes (`spotifyMode`, `soundchartsMode`)    |
+| Méthode | URL                           | Description                                                                   |
+| ------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| `GET`   | `/api/health`                 | Sanity check + modes externes (`spotifyMode`, `soundchartsMode`)              |
 | `GET`   | `/api/music-links`            | Liste + `totalViews` / `totalClicks` agrégés (LEFT JOIN + GROUP BY, LIMIT 50) |
-| `POST`  | `/api/music-links`            | Crée depuis `{ spotifyTrackId }` : fetch Spotify + Soundcharts      |
-| `GET`   | `/api/music-links/:id`        | Détail brut                                                         |
-| `POST`  | `/api/music-links/:id/events` | Enregistre un event `{ eventType, platform?, metadata? }`           |
-| `GET`   | `/api/music-links/:id/report` | Totaux + CTR + clics/plateforme + série quotidienne 30j             |
-| `GET`   | `/api/search/spotify?query=`  | Recherche Spotify                                                   |
+| `POST`  | `/api/music-links`            | Crée depuis `{ spotifyTrackId }` : fetch Spotify + Soundcharts                |
+| `GET`   | `/api/music-links/:id`        | Détail brut                                                                   |
+| `POST`  | `/api/music-links/:id/events` | Enregistre un event `{ eventType, platform?, metadata? }`                     |
+| `GET`   | `/api/music-links/:id/report` | Totaux + CTR + clics/plateforme + série quotidienne 30j                       |
+| `GET`   | `/api/search/spotify?query=`  | Recherche Spotify                                                             |
 
 ---
 
@@ -222,7 +222,7 @@ J'ai choisi le triple mode parce que la mention de `SPOTIFY_ACCESS_TOKEN` dans l
 
 ### 4.5 Décisions secondaires (sans questions explicites mais structurantes)
 
-- Anti-double-comptage des `page_view` (Défense en profondeur) : Implémenté de manière robuste côté Backend. Une Map en mémoire stocke l'association IP + musicLinkId avec un TTL de 30 secondes. Si la même IP déclenche une vue dans ce délai, l'événement est ignoré silencieusement. En complément, le frontend utilise  le hook `useTrackPageView` (avec sessionStorage) pour bloquer les événements redondants liés au `StrictMode` de React, évitant ainsi des appels réseau inutiles.
+- Anti-double-comptage des `page_view` (Défense en profondeur) : Implémenté de manière robuste côté Backend. Une Map en mémoire stocke l'association IP + musicLinkId avec un TTL de 30 secondes. Si la même IP déclenche une vue dans ce délai, l'événement est ignoré silencieusement. En complément, le frontend utilise le hook `useTrackPageView` (avec sessionStorage) pour bloquer les événements redondants liés au `StrictMode` de React, évitant ainsi des appels réseau inutiles.
 - Série temporelle 30 jours continue : la requête SQL ne renvoie que les jours avec ≥ 1 event ; côté TS on génère un tableau continu de 30 dates et on remplit les trous avec `{ views: 0, clicks: 0 }`. Recharts dispose donc toujours de 30 points -> pas de courbes cassées.
 - Hook `useDocumentTitle` sur la page publique uniquement : titre d'onglet auto = `"Titre - Artiste"`, restauré au démontage pour ne pas polluer le dashboard et le rapport.
 
