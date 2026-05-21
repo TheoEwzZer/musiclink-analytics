@@ -19,7 +19,7 @@
     "dotenv": "^16.4.5",
     "fastify": "^4.28.1",
     "fastify-type-provider-zod": "^2.0.0",
-    "kysely": "^0.27.4",
+    "kysely": "^0.28.17",
     "nanoid": "^5.0.8",
     "zod": "^3.23.8"
   },
