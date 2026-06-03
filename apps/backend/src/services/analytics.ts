@@ -106,8 +106,14 @@ export function createAnalyticsService(db: DbInstance) {
         clicks: platformMap.get(p) ?? 0,
       }));
 
+      const now = new Date();
+      const baseUtcMs = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate(),
+      );
       const windowStart = new Date(
-        Date.now() - DAYS_WINDOW * 86_400_000,
+        baseUtcMs - (DAYS_WINDOW - 1) * 86_400_000,
       ).toISOString();
       const dailyRows = await db
         .selectFrom("music_link_events")
@@ -135,6 +141,8 @@ export function createAnalyticsService(db: DbInstance) {
           views: Number(r.views ?? 0),
           clicks: Number(r.clicks ?? 0),
         })),
+        DAYS_WINDOW,
+        now,
       );
 
       return {
